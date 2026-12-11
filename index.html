@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDU-DIFF · Ecuaciones diferenciales</title>
+  <meta name="description" content="Biblioteca interactiva, laboratorio y calculadora simbólica de ecuaciones diferenciales (UES)." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar" id="topbar"></header>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <div class="shell-body">
+      <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
+      <main class="workspace" id="workspace">
+        <div class="workspace-inner" id="view-root">
+          <div class="card"><p class="muted">Cargando EDU-DIFF…</p></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="search-dialog" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Buscar en EDU-DIFF</h2>
+        <button type="button" class="icon-btn" id="search-close" aria-label="Cerrar">✕</button>
+      </div>
+      <input type="search" id="search-input" class="input" placeholder="Por ejemplo, Wronskiano, Laplace o Bernoulli" autocomplete="off" />
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </dialog>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
