@@ -1,5 +1,5 @@
 /* EDU-DIFF 2.0 | estilos aislados de la página de inicio.
-   Cargar después de styles.css. Paleta inspirada en el escudo de IB-UES. */
+   Cargar después de styles.css. Paleta inspirada en el emblema de Ingeniería Biomédica. */
 .edu-home {
   --edu-navy: #252354;
   --edu-indigo: #343178;
@@ -170,7 +170,7 @@ html[data-theme="dark"] .app-shell:has(.edu-home) .topbar { background: #202b43;
 .edu-hero-art { display:block; padding:0; min-height:0; position:relative; border-radius:0; background:linear-gradient(120deg,#84d5e7,#20286d 35%,#092841); overflow:hidden; }
 .edu-hero-art::before { width:100%; height:100%; inset:0; border:0; border-radius:0; box-shadow:none; background:linear-gradient(130deg,#dceaf9 0%,#dceaf9 14%,#6bcadd 15%,transparent 25%); z-index:1; }
 .edu-hero-art::after { width:100%; height:100%; inset:0; border:0; border-radius:0; box-shadow:none; background:linear-gradient(90deg,#e7f1fb 0%,#c7dbf344 14%,transparent 24%); z-index:1; }
-.edu-hero-art img { display:block; position:absolute; inset:0 0 0 auto; width:88%; height:100%; object-fit:fill; }
+.edu-hero-art img { display:block; position:absolute; inset:0 0 0 auto; width:94%; height:100%; object-fit:cover; object-position:right center; }
 .edu-section { gap:10px; padding:0 9px; }
 .edu-section-title { color:var(--edu-text); font-size:clamp(19px,1.5vw,27px); font-weight:800; line-height:1.25; gap:13px; margin:0 0 4px; }
 .edu-section-title svg { width:27px; height:27px; color:var(--edu-text); }
@@ -196,7 +196,7 @@ html[data-theme="dark"] .app-shell:has(.edu-home) .topbar { background: #202b43;
 .app-shell:has(.edu-home) .sidebar > div:first-child::after { display:none; }
 .app-shell:has(.edu-home) .sidebar { background:radial-gradient(ellipse at 0% 100%,#344a97,transparent 43%),linear-gradient(150deg,#252b62,#151d50 66%,#20265c); padding:14px 14px 24px; justify-content:flex-start; }
 .app-shell:has(.edu-home) .home-sidebar-brand { display:flex; flex-direction:column; align-items:center; cursor:pointer; gap:4px; color:#fff; margin:4px 0 16px; }
-.home-sidebar-brand img { width:clamp(96px,10vw,166px); height:auto; border-radius:50%; }
+.home-sidebar-brand img { width:clamp(96px,10vw,166px); height:auto; border-radius:50%; filter:drop-shadow(0 2px 8px #4ea8f52e); }
 .home-sidebar-brand strong { font-size:clamp(20px,1.7vw,29px); letter-spacing:.035em; line-height:1.2; }
 .home-brand-line { width:48px; height:3px; border-radius:3px; background:linear-gradient(90deg,#46d9e6 50%,transparent 50%); margin-top:4px; }
 .app-shell:has(.edu-home) .nav-group-label { color:#d3dcf4; font-size:12px; padding:14px 14px 6px; letter-spacing:.025em; }
