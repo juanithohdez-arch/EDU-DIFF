@@ -100,6 +100,21 @@ function activeNavRoute(route) {
   return sec === "inicio" ? "/" : "/" + sec;
 }
 
+const HOME_NAV_PATHS = {
+  "/": "<path d=\"m3 10 9-7 9 7v10h-6v-6H9v6H3z\"/>",
+  "/temas": "<path d=\"m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5\"/>",
+  "/banco": "<path d=\"m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16\"/>",
+  "/evaluaciones": "<path d=\"M20 13v7H4V4h12m-8 7 4 4 9-10\"/>",
+  "/calculadora": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M8 6h8M8 11h1m6 0h1m-8 4h1m6 0h1m-8 4h1m6 0h1\"/>",
+  "/verificador": "<path d=\"M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12zM8 12l3 3 5-6\"/>",
+  "/laboratorio": "<path d=\"M9 3h6m-5 0v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 16h10\"/>",
+  "/formulario": "<path d=\"M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7\"/>",
+  "/actividades": "<path d=\"M12 6C9 3 5 3 2 5v15c4-2 7-1 10 1 3-2 6-3 10-1V5c-3-2-7-2-10 1Zm0 0v15\"/>",
+  "/biomedica": "<path d=\"M12 21 4 13C-2 7 6 0 12 7c6-7 14 0 8 6l-8 8ZM3 12h5l2-4 3 8 2-4h6\"/>",
+  "/biblioteca": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 11h8M8 15h5\"/>"
+};
+function homeNavIcon(route) { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HOME_NAV_PATHS[route] || HOME_NAV_PATHS["/"]}</svg>`; }
+
 function drawShell(currentRoute) {
   const active = activeNavRoute(currentRoute);
   const dark = ctx.state.theme === "dark";
@@ -108,12 +123,12 @@ function drawShell(currentRoute) {
       <button type="button" class="icon-btn" id="btn-menu" title="Expandir o contraer menú">☰</button>
       <button type="button" class="icon-btn" id="btn-back" title="Volver" ${ctx.trail.length < 2 ? "disabled" : ""}>←</button>
       <div class="brand" style="cursor:pointer" data-go="/">
-        <span class="brand-badge">ƒ</span><span>EDU-DIFF</span>
+        <span class="brand-badge">ƒ</span><span>EDU-DIFF</span><span class="home-brand-context">Ingeniería Biomédica · Universidad Estatal de Sonora</span>
       </div>
     </div>
     <div class="topbar-right">
       <button type="button" class="search-trigger" id="btn-search">
-        <span>🔍 <span class="label">Buscar temas y herramientas</span></span>
+        <span class="home-search-content"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="label">Buscar temas y herramientas</span></span>
         <span class="kbd">Ctrl K</span>
       </button>
       <button type="button" class="icon-btn" id="btn-theme" title="${dark ? "Activar tema claro" : "Activar tema oscuro"}">
@@ -126,16 +141,18 @@ function drawShell(currentRoute) {
   document.getElementById("drawer-backdrop").hidden = !ctx.mobileNavOpen;
 
   sidebar.innerHTML = `
-    <div>
+    <div class="home-sidebar-body">
+      <div class="home-sidebar-brand" data-go="/">
+        <img src="assets/logo-biomedica.svg" alt="Ingeniería Biomédica UES">
+        <strong>EDU-DIFF</strong><span class="home-brand-line"></span>
+      </div>
       ${NAVIGATION.map(([group, items]) => `
         <div class="nav-group-label">${escapeHtml(group)}</div>
         ${items.map(([route, name, icon]) => `
           <button type="button" class="nav-item ${active === route ? "active" : ""}" data-go="${route}" title="${escapeHtml(name)}">
-            <span>${icon}</span><span class="nav-label">${escapeHtml(name)}</span>
+            <span class="home-nav-icon">${homeNavIcon(route)}</span><span class="nav-label">${escapeHtml(name)}</span>
           </button>`).join("")}
       `).join("")}
-    <div>
-
     </div>`;
 
   document.getElementById("btn-menu").addEventListener("click", () => {
