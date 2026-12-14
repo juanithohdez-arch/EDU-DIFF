@@ -14,9 +14,11 @@ function referenceHtml(ctx, item) {
   const obj = entries.find((r) => String(r.id) === String(sourceId));
   if (!obj) return `<p>${escapeHtml(String(item))}</p>`;
   const loc = typeof item === "object" ? item.location || "" : "";
+  // La atribución bibliográfica completa permanece en los datos y en el documento enlazado.
+  const displayCitation = String(sourceId) === "ues" ? "Secuencia didáctica: Ecuaciones diferenciales (053CP009), 2021." : obj.citation;
   const link = obj.url && externalUrlOk(obj.url)
-    ? `<a href="${escapeHtml(obj.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(obj.citation)}</a>`
-    : `<span>${escapeHtml(obj.citation)}</span>`;
+    ? `<a href="${escapeHtml(obj.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(displayCitation)}</a>`
+    : `<span>${escapeHtml(displayCitation)}</span>`;
   return `<div>${link}${loc ? `<div class="muted small">${escapeHtml(loc)}</div>` : ""}</div>`;
 }
 
@@ -80,7 +82,7 @@ export async function renderDashboard(ctx, root) {
         <div class="edu-hero-copy">
           <span class="edu-kicker">Biblioteca de estudio · Web interactiva</span>
           <h1 id="edu-title">Ecuaciones diferenciales</h1>
-          <p class="edu-institution">Ingeniería Biomédica · Universidad Estatal de Sonora</p>
+          <p class="edu-institution">Ingeniería Biomédica</p>
           <p class="edu-intro">Estudia la teoría, resuelve ejercicios, explora simulaciones y verifica soluciones de modelos que se aplican en la ingeniería biomédica.</p>
           <div class="edu-actions">${button('/temas', 'Explorar temas', true)}${button('/banco', 'Abrir ejercicios')}</div>
         </div>
@@ -111,7 +113,7 @@ export async function renderDashboard(ctx, root) {
           </article>
         </div>
       </section>
-      <footer class="edu-footer">EDU-DIFF · Ingeniería Biomédica · Universidad Estatal de Sonora</footer>
+      <footer class="edu-footer">EDU-DIFF · Ingeniería Biomédica</footer>
     </div>`;
 }
 
@@ -540,7 +542,7 @@ export async function renderLibrary(ctx, root) {
       <h1 class="page-title">Biblioteca y referencias</h1>
       <p class="muted">Bibliografía del curso, lecciones y recursos complementarios.</p>
     </div>
-    <div class="actions"><button class="btn" data-go="/secuencia">Programa de referencia (UES)</button></div>
+    <div class="actions"><button class="btn" data-go="/secuencia">Programa de referencia</button></div>
     <div class="card">
       <h3 class="card-title">Referencias</h3>
       ${refs.map((r) => `<div><div class="muted small">${escapeHtml(r.type || "Recurso local")}</div>${referenceHtml(ctx, r.id)}</div>`).join("")}
@@ -564,15 +566,14 @@ export function renderSequence(ctx, root) {
   const h = institution.hours;
   root.innerHTML = `
     <div>
-      <span class="eyebrow">UES · ${escapeHtml(institution.code)}</span>
+      <span class="eyebrow">Programa · ${escapeHtml(institution.code)}</span>
       <h1 class="page-title">Programa de referencia</h1>
-      <p class="muted">Consulta el documento de la universidad y los contenidos de la asignatura.</p>
+      <p class="muted">Consulta el documento de referencia y los contenidos de la asignatura.</p>
     </div>
     <div class="actions"><button class="btn" data-go="/temas">Ver el índice de temas</button></div>
     <div class="grid-2">
       <div class="card">
         <h3 class="card-title">Datos del curso</h3>
-        <div>${escapeHtml(institution.name)}</div>
         <div>${escapeHtml(institution.program)}</div>
         <div>Antecedente ${escapeHtml(institution.prerequisite)}</div>
         <div class="muted small">${h.classroom} h aula · ${h.virtual} h virtual · ${h.independent} h independientes · ${h.lab} h laboratorio</div>
