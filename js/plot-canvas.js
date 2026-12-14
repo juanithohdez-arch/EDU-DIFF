@@ -1,8 +1,8 @@
 // Graficador nativo HTML5 Canvas para laboratorio, calculadora y ejercicios.
 import { shown } from "./lab-models.js";
 
-const LIGHT_SERIES = ["#006D72", "#345F98", "#925605", "#6D5094", "#3A7449"];
-const DARK_SERIES = ["#78D8D7", "#8BBDF2", "#F6BC77", "#C6AAF6", "#94D4A0"];
+const LIGHT_SERIES = ["#007d90", "#2858b9", "#925605", "#7548a8", "#287748"];
+const DARK_SERIES = ["#65dce7", "#91bdff", "#F6BC77", "#C6AAF6", "#94D4A0"];
 
 export function themePalette() {
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
