@@ -17,7 +17,6 @@ const NAVIGATION = [
     ["/temas", "Temas", "▦"],
     ["/banco", "Ejercicios", "✎"],
     ["/evaluaciones", "Autoevaluaciones", "☑"],
-    ["/progreso", "Mi progreso", "◔"],
   ]],
   ["Herramientas", [
     ["/calculadora", "Calculadora", "∑"],
@@ -135,12 +134,8 @@ function drawShell(currentRoute) {
             <span>${icon}</span><span class="nav-label">${escapeHtml(name)}</span>
           </button>`).join("")}
       `).join("")}
-    </div>
     <div>
-      <hr class="divider" />
-      <button type="button" class="nav-item ${active === "/editor" ? "active" : ""}" data-go="/editor" title="Editor local">
-        <span>⚙</span><span class="nav-label">Editor local</span>
-      </button>
+
     </div>`;
 
   document.getElementById("btn-menu").addEventListener("click", () => {

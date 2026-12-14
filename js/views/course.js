@@ -44,7 +44,6 @@ export async function renderDashboard(ctx, root) {
         <div class="actions">
           <button class="btn btn-primary" data-go="/temas">Explorar temas</button>
           <button class="btn" data-go="/banco">Abrir ejercicios</button>
-          <button class="btn" data-go="/progreso">Mi progreso (${completedCount}/${lessons.length} lecciones · ${solvedCount} ejercicios)</button>
         </div>
       </div>
       <div class="hero-art">
