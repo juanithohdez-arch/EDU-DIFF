@@ -30,9 +30,7 @@ function richListHtml(items, ordered = false) {
 // Conserva los imports y las demás funciones del archivo original.
 export async function renderDashboard(ctx, root) {
   const { core } = ctx.data;
-  const [lessons, exercises] = await Promise.all([
-    ctx.loadJson("lessons"), ctx.loadJson("exercises")
-  ]);
+  const exercises = await ctx.loadJson("exercises");
   const sample = exercises.find(e => e.phase === "1-3");
 
   // Iconos SVG locales: no requieren CDN ni librerías externas.
@@ -63,77 +61,33 @@ export async function renderDashboard(ctx, root) {
       <div class="edu-card-action">${button(route, action)}</div>
     </article>`;
 
-  // Campo de pendientes real para y' = 0.13x - 0.42y.
-  // y(x) = 0.13x/0.42 - 0.13/0.42² + C exp(-0.42x)
-  const W = 420, H = 210, sx = 55, sy = 46;
-  const X = x => 210 + x * sx;
-  const Y = y => 106 - y * sy;
-  const fmt = n => n.toFixed(2);
-  let field = '', grid = '';
-  for (let x = -3.5; x <= 3.5; x += .5) {
-    grid += `<line x1="${X(x)}" y1="10" x2="${X(x)}" y2="200"/>`;
-    for (let y = -2; y <= 2; y += .4) {
-      const slope = (.13 * x - .42 * y) * sy / sx;
-      const dx = 6 / Math.sqrt(1 + slope * slope), dy = slope * dx;
-      field += `<path d="M${fmt(X(x)-dx)} ${fmt(Y(y)+dy)}L${fmt(X(x)+dx)} ${fmt(Y(y)-dy)}"/>`;
-    }
-  }
-  for (let y = -2; y <= 2; y += .5) grid += `<line x1="10" y1="${Y(y)}" x2="410" y2="${Y(y)}"/>`;
-  const curves = [-.52, .05, .62, 1.2, 1.75].map((c, j) => {
-    let d = '';
-    for (let i = 0; i <= 140; i++) {
-      const x = -3.6 + i * 7.2 / 140;
-      const y = .13*x/.42 - .13/(.42*.42) + c*Math.exp(-.42*x);
-      d += `${i ? 'L' : 'M'}${fmt(X(x))} ${fmt(Y(y))} `;
-    }
-    return `<path d="${d}" stroke="${j === 2 ? '#8cecff' : '#70bce8'}" stroke-width="${j === 2 ? 3 : 1.5}" opacity="${j === 2 ? 1 : .62}"/>`;
-  }).join('');
-  const art = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Campo de pendientes y curvas solución de la ecuación diferencial">
-    <defs><clipPath id="edu-hero-clip"><rect x="10" y="10" width="400" height="190" rx="8"/></clipPath></defs>
-    <g clip-path="url(#edu-hero-clip)" fill="none">
-      <g stroke="#b9dafa" opacity=".13">${grid}</g>
-      <g stroke="#79c8ec" opacity=".5" stroke-width="1.1">${field}</g>
-      <g stroke="#d7eaff" opacity=".7"><path d="M10 106H410M210 10V200"/></g>
-      ${curves}
-    </g>
-    <g fill="#d7eaff" font-size="11"><text x="400" y="101">x</text><text x="217" y="18">y</text></g>
-  </svg>`;
-
+  // La imagen de cabecera procede del mockup aprobado. No es un gráfico de datos.
   const topicDesign = {
     '1': { name: 'chart', tone: 'teal', title: 'Ecuaciones de primer orden' },
     '2': { name: 'gear', tone: 'blue', title: 'Ecuaciones de orden superior' },
-    '3': { name: 'wave', tone: 'indigo', title: 'Laplace, sistemas y EDP' }
+    '3': { name: 'wave', tone: 'indigo', title: 'Transformada de Laplace, sistemas y EDP' }
   };
   const topics = core.units.map(u => {
-    const [label, desc, lessonId] = TOPIC_AREAS[u.id];
-    const preview = lessons.find(l => l.id === lessonId);
+    const [label, desc] = TOPIC_AREAS[u.id];
     const design = topicDesign[u.id] || { name: 'book', tone: 'blue', title: label };
     return card({ ...design, desc, route: `/curso/${u.id}`, action: 'Consultar temas',
-      extra: preview ? `<button type="button" class="edu-preview" data-go="/leccion/${escapeHtml(preview.id)}"><span>${richHtml(preview.title)}</span>${icon('arrow')}</button>` : '' });
+      extra: '' });
   }).join('');
 
   root.innerHTML = `
     <div class="edu-home">
       <section class="edu-hero" aria-labelledby="edu-title">
         <div class="edu-hero-copy">
-          <span class="edu-kicker">Biblioteca digital · Ingeniería Biomédica</span>
-          <h1 id="edu-title">Ecuaciones<br class="edu-hero-break"> diferenciales</h1>
-          <p class="edu-institution">Universidad Estatal de Sonora</p>
-          <p class="edu-intro">Estudia la teoría, resuelve ejercicios, explora simulaciones y verifica soluciones matemáticas directamente en tu navegador.</p>
+          <span class="edu-kicker">Biblioteca de estudio · Web interactiva</span>
+          <h1 id="edu-title">Ecuaciones diferenciales</h1>
+          <p class="edu-institution">Ingeniería Biomédica · Universidad Estatal de Sonora</p>
+          <p class="edu-intro">Estudia la teoría, resuelve ejercicios, explora simulaciones y verifica soluciones de modelos que se aplican en la ingeniería biomédica.</p>
           <div class="edu-actions">${button('/temas', 'Explorar temas', true)}${button('/banco', 'Abrir ejercicios')}</div>
         </div>
         <div class="edu-hero-art">
-          <span class="edu-art-label">MODELADO MATEMÁTICO</span>
-          ${art}
-          <div class="edu-art-equation">${richHtml("$y' = 0.13x - 0.42y$")}</div>
-          <div class="edu-art-caption">Campo de pendientes · Familia de soluciones</div>
+          <img src="assets/hero-biomedica.svg" alt="Ilustración conceptual de curvas de solución, anatomía humana y electrocardiograma">
         </div>
       </section>
-      <div class="edu-stats" aria-label="Contenido disponible">
-        <div><span class="edu-stat-icon">${icon('book')}</span><strong>${lessons.length}</strong><span>Lecciones</span></div>
-        <div><span class="edu-stat-icon">${icon('check')}</span><strong>${exercises.length.toLocaleString('es-MX')}</strong><span>Ejercicios</span></div>
-        <div><span class="edu-stat-icon">${icon('layers')}</span><strong>${core.units.length}</strong><span>Áreas temáticas</span></div>
-      </div>
       <section class="edu-section">
         ${heading('layers','Áreas temáticas')}
         <div class="edu-grid">${topics}</div>
@@ -141,17 +95,16 @@ export async function renderDashboard(ctx, root) {
       <section class="edu-section">
         ${heading('tools','Herramientas de consulta')}
         <div class="edu-grid edu-grid-tools">
-          ${card({name:'calculator',title:'Calculadora de EDO',desc:'Resuelve ecuaciones, Laplace, Wronskiano y sistemas con SymPy.',route:'/calculadora',action:'Calcular',tone:'teal'})}
-          ${card({name:'file',title:'Formulario',desc:'Consulta fórmulas, guarda favoritas y exporta a PDF vectorial.',route:'/formulario',action:'Consultar fórmulas',tone:'blue'})}
-          ${card({name:'flask',title:'Laboratorio',desc:'Explora modelos físicos y biomédicos con gráficas en tiempo real.',route:'/laboratorio',action:'Abrir laboratorio',tone:'indigo'})}
-          ${card({name:'check',title:'Verificador',desc:'Comprueba si una expresión satisface una ecuación diferencial.',route:'/verificador',action:'Verificar solución',tone:'blue'})}
+          ${card({name:'calculator',title:'Calculadora de EDO',desc:'Resuelve ecuaciones diferenciales ordinarias, transformadas de Laplace y sistemas paso a paso con SymPy.',route:'/calculadora',action:'Calcular',tone:'teal'})}
+          ${card({name:'file',title:'Formulario',desc:'Consulta fórmulas clave, guarda tus favoritas y exporta a PDF.',route:'/formulario',action:'Consultar fórmulas',tone:'blue'})}
+          ${card({name:'flask',title:'Laboratorio',desc:'Explora modelos físicos y biomédicos con simulaciones en tiempo real.',route:'/laboratorio',action:'Abrir laboratorio',tone:'indigo'})}
         </div>
       </section>
       <section class="edu-section">
         ${heading('book','Material de apoyo')}
         <div class="edu-grid edu-grid-two">
-          ${card({name:'book',title:'Práctica guiada',desc:'Refuerza los conceptos con actividades de aplicación.',route:'/actividades',action:'Consultar prácticas',tone:'teal'})}
-          ${card({name:'heart',title:'Casos biomédicos',desc:'Explora modelos matemáticos aplicados a la ingeniería biomédica.',route:'/biomedica',action:'Explorar casos',tone:'indigo'})}
+          ${card({name:'book',title:'Ejercicios y prácticas',desc:'Colección de ejercicios resueltos, prácticas guiadas y casos de aplicación en ingeniería biomédica.',route:'/actividades',action:'Consultar prácticas',tone:'teal'})}
+          ${card({name:'heart',title:'Casos biomédicos',desc:'Modelos y aplicaciones de ecuaciones diferenciales en fisiología, biomecánica y sistemas biomédicos.',route:'/biomedica',action:'Explorar casos',tone:'indigo'})}
           ${sample ? `<article class="edu-card edu-tone-blue"><div class="edu-card-head"><span class="edu-card-icon">${icon('chart')}</span><div><h3>Ejercicio de muestra</h3></div></div><div class="edu-sample">${richHtml(sample.prompt)}</div><div class="edu-card-action">${button(`/banco/${sample.phase}/${sample.id}`, 'Abrir ejercicio')}</div></article>` : ''}
           <article class="edu-card edu-tone-indigo"><div class="edu-card-head"><span class="edu-card-icon">${icon('book')}</span><div><h3>Glosario</h3><p>Conceptos fundamentales de consulta rápida.</p></div></div>
             <div class="edu-glossary">${core.glossary.map(g => `<details class="tile"><summary>${richHtml(g.term)}</summary><div class="tile-body">${richHtml(g.text)}<div>${button(`/leccion/${g.lesson}`,'Ir a la lección')}</div></div></details>`).join('')}</div>
