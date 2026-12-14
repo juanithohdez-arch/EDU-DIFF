@@ -120,14 +120,14 @@ function drawShell(currentRoute) {
   const dark = ctx.state.theme === "dark";
   document.getElementById("topbar").innerHTML = `
     <div class="topbar-left">
-      <button type="button" class="icon-btn" id="btn-menu" title="Expandir o contraer menú">☰</button>
+      <button type="button" class="icon-btn" id="btn-menu" aria-label="Expandir o contraer menú" aria-expanded="${window.innerWidth <= 780 ? ctx.mobileNavOpen : !ctx.navCollapsed}" title="Expandir o contraer menú">☰</button>
       <button type="button" class="icon-btn" id="btn-back" title="Volver" ${ctx.trail.length < 2 ? "disabled" : ""}>←</button>
       <div class="brand" style="cursor:pointer" data-go="/">
         <span class="brand-badge">ƒ</span><span>EDU-DIFF</span><span class="home-brand-context">Ingeniería Biomédica</span>
       </div>
     </div>
     <div class="topbar-right">
-      <button type="button" class="search-trigger" id="btn-search">
+      <button type="button" class="search-trigger" id="btn-search" aria-label="Buscar temas y herramientas">
         <span class="home-search-content"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="label">Buscar temas y herramientas</span></span>
         <span class="kbd">Ctrl K</span>
       </button>
@@ -142,14 +142,14 @@ function drawShell(currentRoute) {
 
   sidebar.innerHTML = `
     <div class="home-sidebar-body">
-      <div class="home-sidebar-brand" data-go="/">
+      <button type="button" class="home-sidebar-brand" data-go="/" aria-label="Volver al inicio de EDU-DIFF">
         <img src="assets/logo-biomedica.svg" alt="Emblema de Ingeniería Biomédica">
         <strong>EDU-DIFF</strong><span class="home-brand-line"></span>
-      </div>
+      </button>
       ${NAVIGATION.map(([group, items]) => `
         <div class="nav-group-label">${escapeHtml(group)}</div>
         ${items.map(([route, name, icon]) => `
-          <button type="button" class="nav-item ${active === route ? "active" : ""}" data-go="${route}" title="${escapeHtml(name)}">
+          <button type="button" class="nav-item ${active === route ? "active" : ""}" data-go="${route}" title="${escapeHtml(name)}" ${active === route ? 'aria-current="page"' : ""}>
             <span class="home-nav-icon">${homeNavIcon(route)}</span><span class="nav-label">${escapeHtml(name)}</span>
           </button>`).join("")}
       `).join("")}
@@ -237,6 +237,8 @@ async function renderRoute(rawRoute) {
   drawShell(clean);
 
   const root = document.getElementById("view-root");
+  root.dataset.section = section;
+  root.dataset.route = clean;
   try {
     if (section === "inicio") await renderDashboard(ctx, root);
     else if (section === "temas") await renderTopics(ctx, root);
