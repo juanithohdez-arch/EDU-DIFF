@@ -1,4 +1,4 @@
-/* EDU-DIFF 2.0 | estilos aislados de la página de inicio.
+/* EDU-DIFF 2.0 | estilos de la portada y navegación compartida.
    Cargar después de styles.css. Paleta inspirada en el emblema de Ingeniería Biomédica. */
 .edu-home {
   --edu-navy: #252354;
@@ -101,22 +101,22 @@ html[data-theme="dark"] .edu-hero { background: linear-gradient(112deg,#23304c,#
 html[data-theme="dark"] .edu-hero h1 { color: #f2f6ff; }
 html[data-theme="dark"] .edu-kicker, html[data-theme="dark"] .edu-institution { color: #a9d3f2; }
 html[data-theme="dark"] .edu-intro { color: #c8d6e9; }
-/* Shell: únicamente cuando Inicio está visible. El logo original va en assets/. */
-.workspace:has(.edu-home) { background: #f3f6fc; border: none; border-radius: 0; margin: 0; }
-.workspace:has(.edu-home) .workspace-inner { max-width: 1480px; }
-html[data-theme="dark"] .workspace:has(.edu-home) { background: #151f31; }
-.app-shell:has(.edu-home) .topbar { background: #f8faff; border-bottom: 1px solid #dce4f1; }
-.app-shell:has(.edu-home) .brand-badge { background: #343178; color: #fff; }
-.app-shell:has(.edu-home) .sidebar { background: linear-gradient(155deg,#343178,#24234e 70%,#2c4878); padding-top: 14px; }
-.app-shell:has(.edu-home) .sidebar > div:first-child::before { content: ''; display: block; width: 82px; height: 82px; margin: 2px auto 16px; border-radius: 50%; background: #fff url('./assets/logo-biomedica.svg') center/contain no-repeat; box-shadow: 0 0 0 3px #ffffff25; }
-.app-shell:has(.edu-home) .sidebar > div:first-child::after { content: ''; display: block; height: 1px; margin: 14px 10px; background: #ffffff26; }
-.app-shell:has(.edu-home) .sidebar.collapsed > div:first-child::before { width: 37px; height: 37px; margin-bottom: 12px; }
-.app-shell:has(.edu-home) .nav-group-label { color: #b9c7e7; text-transform: uppercase; font-size: 10px; letter-spacing: .06em; }
-.app-shell:has(.edu-home) .nav-item { color: #eef3ff; border-radius: 8px; }
-.app-shell:has(.edu-home) .nav-item:hover { background: #ffffff16; }
-.app-shell:has(.edu-home) .nav-item.active { color: #fff; background: #356fa7; }
-.app-shell:has(.edu-home) .nav-item.active::before { background: #8ed8f4; }
-html[data-theme="dark"] .app-shell:has(.edu-home) .topbar { background: #202b43; border-color: #3e4e6b; }
+/* Shell: compartido por todos los apartados. El logo original va en assets/. */
+.workspace { background: #f3f6fc; border: none; border-radius: 0; margin: 0; }
+.workspace .workspace-inner { max-width: 1480px; }
+html[data-theme="dark"] .workspace { background: #151f31; }
+.app-shell .topbar { background: #f8faff; border-bottom: 1px solid #dce4f1; }
+.app-shell .brand-badge { background: #343178; color: #fff; }
+.app-shell .sidebar { background: linear-gradient(155deg,#343178,#24234e 70%,#2c4878); padding-top: 14px; }
+.app-shell .sidebar > div:first-child::before { content: ''; display: block; width: 82px; height: 82px; margin: 2px auto 16px; border-radius: 50%; background: #fff url('./assets/logo-biomedica.svg') center/contain no-repeat; box-shadow: 0 0 0 3px #ffffff25; }
+.app-shell .sidebar > div:first-child::after { content: ''; display: block; height: 1px; margin: 14px 10px; background: #ffffff26; }
+.app-shell .sidebar.collapsed > div:first-child::before { width: 37px; height: 37px; margin-bottom: 12px; }
+.app-shell .nav-group-label { color: #b9c7e7; text-transform: uppercase; font-size: 10px; letter-spacing: .06em; }
+.app-shell .nav-item { color: #eef3ff; border-radius: 8px; }
+.app-shell .nav-item:hover { background: #ffffff16; }
+.app-shell .nav-item.active { color: #fff; background: #356fa7; }
+.app-shell .nav-item.active::before { background: #8ed8f4; }
+html[data-theme="dark"] .app-shell .topbar { background: #202b43; border-color: #3e4e6b; }
 @media (max-width: 1450px) { .edu-grid-tools { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 1180px) { .edu-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 850px) {
@@ -126,8 +126,8 @@ html[data-theme="dark"] .app-shell:has(.edu-home) .topbar { background: #202b43;
   .edu-stats div > span:last-child { width: 100%; }
 }
 @media (max-width: 780px) {
-  .app-shell:has(.edu-home) .sidebar.collapsed > div:first-child::before { width: 82px; height: 82px; }
-  .workspace:has(.edu-home) { padding: 14px; }
+  .app-shell .sidebar.collapsed > div:first-child::before { width: 82px; height: 82px; }
+  .workspace { padding: 14px; }
 }
 @media (max-width: 560px) {
   .edu-home { gap: 16px; }
@@ -151,8 +151,8 @@ html[data-theme="dark"] .app-shell:has(.edu-home) .topbar { background: #202b43;
   --edu-text:#101440; --edu-muted:#252b4b; --edu-line:#d6e2f1;
   --edu-shadow:0 7px 18px #233e6e0c; gap:14px;
 }
-.workspace:has(.edu-home) { padding:18px 20px 24px; background:linear-gradient(120deg,#f8fafc,#f2f6fb); }
-.workspace:has(.edu-home) .workspace-inner { max-width:none; }
+.workspace { padding:18px 20px 24px; background:linear-gradient(120deg,#f8fafc,#f2f6fb); }
+.workspace .workspace-inner { max-width:none; }
 .edu-hero {
   position:relative; isolation:isolate; display:grid; grid-template-columns:43% 57%;
   min-height:clamp(230px,15.9vw,300px); border:0; border-radius:15px;
@@ -192,28 +192,28 @@ html[data-theme="dark"] .app-shell:has(.edu-home) .topbar { background: #202b43;
 .edu-grid-two > .edu-card:nth-child(-n+2) .edu-card-action { position:absolute; right:16px; top:50%; transform:translateY(-50%); margin:0; }
 .edu-grid-two > .edu-card:nth-child(-n+2) .edu-card-action .edu-button { font-size:0; gap:0; width:34px; padding:6px; background:transparent; border:1px solid var(--edu-line); }
 .edu-grid-two > .edu-card:nth-child(-n+2) .edu-card-action .edu-button svg { width:19px;height:19px; }
-.app-shell:has(.edu-home) .sidebar > div:first-child::before,
-.app-shell:has(.edu-home) .sidebar > div:first-child::after { display:none; }
-.app-shell:has(.edu-home) .sidebar { background:radial-gradient(ellipse at 0% 100%,#344a97,transparent 43%),linear-gradient(150deg,#252b62,#151d50 66%,#20265c); padding:14px 14px 24px; justify-content:flex-start; }
-.app-shell:has(.edu-home) .home-sidebar-brand { display:flex; flex-direction:column; align-items:center; cursor:pointer; gap:4px; color:#fff; margin:4px 0 16px; }
+.app-shell .sidebar > div:first-child::before,
+.app-shell .sidebar > div:first-child::after { display:none; }
+.app-shell .sidebar { background:radial-gradient(ellipse at 0% 100%,#344a97,transparent 43%),linear-gradient(150deg,#252b62,#151d50 66%,#20265c); padding:14px 14px 24px; justify-content:flex-start; }
+.app-shell .home-sidebar-brand { display:flex; flex-direction:column; align-items:center; cursor:pointer; gap:4px; color:#fff; margin:4px 0 16px; }
 .home-sidebar-brand img { width:clamp(96px,10vw,166px); height:auto; border-radius:50%; filter:drop-shadow(0 2px 8px #4ea8f52e); }
 .home-sidebar-brand strong { font-size:clamp(20px,1.7vw,29px); letter-spacing:.035em; line-height:1.2; }
 .home-brand-line { width:48px; height:3px; border-radius:3px; background:linear-gradient(90deg,#46d9e6 50%,transparent 50%); margin-top:4px; }
-.app-shell:has(.edu-home) .nav-group-label { color:#d3dcf4; font-size:12px; padding:14px 14px 6px; letter-spacing:.025em; }
-.app-shell:has(.edu-home) .nav-group-label:first-of-type { display:none; }
-.app-shell:has(.edu-home) .nav-item { color:#fff; font-size:clamp(13px,.98vw,17px); border-radius:9px; padding:9px 15px; gap:15px; }
-.app-shell:has(.edu-home) .nav-item.active { background:linear-gradient(90deg,#28899e,#287a9e); box-shadow:0 5px 10px #10163b44; }
-.app-shell:has(.edu-home) .nav-item.active::before { display:none; }
-.app-shell:has(.edu-home) .sidebar.collapsed .home-sidebar-brand img { width:38px; }
-.app-shell:has(.edu-home) .sidebar.collapsed .home-sidebar-brand strong,
-.app-shell:has(.edu-home) .sidebar.collapsed .home-brand-line { display:none; }
-.app-shell:has(.edu-home) .sidebar.collapsed .nav-item { justify-content:center; padding:9px 4px; }
-.app-shell:has(.edu-home) .topbar { height:62px; padding:0 23px; background:#f5f8fe; }
-.app-shell:has(.edu-home) .brand { font-weight:850; font-size:clamp(17px,1.4vw,24px); gap:12px; color:#11163f; }
-.app-shell:has(.edu-home) .brand-badge { display:none; }
-.app-shell:has(.edu-home) .home-brand-context { display:block; font-size:clamp(11px,1.02vw,17px); font-weight:500; border-left:1px solid #343178; padding-left:16px; white-space:nowrap; }
-.app-shell:has(.edu-home) .search-trigger { width:clamp(220px,24vw,404px); border-radius:10px; }
-html[data-theme="dark"] .app-shell:has(.edu-home) .brand { color:#edf2ff; }
+.app-shell .nav-group-label { color:#d3dcf4; font-size:12px; padding:14px 14px 6px; letter-spacing:.025em; }
+.app-shell .nav-group-label:first-of-type { display:none; }
+.app-shell .nav-item { color:#fff; font-size:clamp(13px,.98vw,17px); border-radius:9px; padding:9px 15px; gap:15px; }
+.app-shell .nav-item.active { background:linear-gradient(90deg,#28899e,#287a9e); box-shadow:0 5px 10px #10163b44; }
+.app-shell .nav-item.active::before { display:none; }
+.app-shell .sidebar.collapsed .home-sidebar-brand img { width:38px; }
+.app-shell .sidebar.collapsed .home-sidebar-brand strong,
+.app-shell .sidebar.collapsed .home-brand-line { display:none; }
+.app-shell .sidebar.collapsed .nav-item { justify-content:center; padding:9px 4px; }
+.app-shell .topbar { height:62px; padding:0 23px; background:#f5f8fe; }
+.app-shell .brand { font-weight:850; font-size:clamp(17px,1.4vw,24px); gap:12px; color:#11163f; }
+.app-shell .brand-badge { display:none; }
+.app-shell .home-brand-context { display:block; font-size:clamp(11px,1.02vw,17px); font-weight:500; border-left:1px solid #343178; padding-left:16px; white-space:nowrap; }
+.app-shell .search-trigger { width:clamp(220px,24vw,404px); border-radius:10px; }
+html[data-theme="dark"] .app-shell .brand { color:#edf2ff; }
 html[data-theme="dark"] .edu-home { --edu-text:#edf2ff; --edu-muted:#bccde6; --edu-line:#3e4e6b; }
 html[data-theme="dark"] .edu-hero { background:linear-gradient(112deg,#202c49,#263b5e); }
 html[data-theme="dark"] .edu-hero h1,html[data-theme="dark"] .edu-institution { color:#edf2ff; }
@@ -222,14 +222,14 @@ html[data-theme="dark"] .edu-intro { color:#c8d6e9; }
 html[data-theme="dark"] .edu-hero-art::after { background:linear-gradient(90deg,#263b5e,transparent 24%); }
 html[data-theme="dark"] .edu-hero-art::before { display:none; }
 @media (min-width:781px) {
-  .app-shell:has(.edu-home) { position:relative; --home-rail:clamp(205px,14.1vw,256px); }
-  .app-shell:has(.edu-home):has(.sidebar.collapsed) { --home-rail:62px; }
-  .app-shell:has(.edu-home) .topbar { margin-left:var(--home-rail); }
-  .app-shell:has(.edu-home) .sidebar { position:absolute; top:0; bottom:0; left:0; width:var(--home-rail); }
-  .app-shell:has(.edu-home) .workspace { margin-left:var(--home-rail); }
+  .app-shell { position:relative; --home-rail:clamp(205px,14.1vw,256px); }
+  .app-shell:has(.sidebar.collapsed) { --home-rail:62px; }
+  .app-shell .topbar { margin-left:var(--home-rail); }
+  .app-shell .sidebar { position:absolute; top:0; bottom:0; left:0; width:var(--home-rail); }
+  .app-shell .workspace { margin-left:var(--home-rail); }
 }
 @media (max-width:1250px) {
-  .app-shell:has(.edu-home) .home-brand-context { display:none; }
+  .app-shell .home-brand-context { display:none; }
   .edu-hero h1 { white-space:normal; }
   .edu-card-head { gap:12px; }
 }
@@ -239,18 +239,18 @@ html[data-theme="dark"] .edu-hero-art::before { display:none; }
   .edu-actions .edu-button { padding:8px 13px; }
 }
 @media (max-width:780px) {
-  .app-shell:has(.edu-home) .topbar { padding:0 10px; }
-  .app-shell:has(.edu-home) .search-trigger { width:auto; }
-  .app-shell:has(.edu-home) .home-search-content .label { display:none; }
+  .app-shell .topbar { padding:0 10px; }
+  .app-shell .search-trigger { width:auto; }
+  .app-shell .home-search-content .label { display:none; }
   .edu-hero { grid-template-columns:1fr; }
   .edu-hero-copy { padding:24px; }
   .edu-hero-art { min-height:190px; }
   .edu-hero-art img { width:100%; }
   .edu-hero-art::before,.edu-hero-art::after { display:none; }
   .edu-section { padding:0; }
-  .app-shell:has(.edu-home) .sidebar.collapsed .home-sidebar-brand img { width:110px; }
-  .app-shell:has(.edu-home) .sidebar.collapsed .home-sidebar-brand strong { display:block; }
-  .app-shell:has(.edu-home) .sidebar.collapsed .nav-item { justify-content:flex-start; }
+  .app-shell .sidebar.collapsed .home-sidebar-brand img { width:110px; }
+  .app-shell .sidebar.collapsed .home-sidebar-brand strong { display:block; }
+  .app-shell .sidebar.collapsed .nav-item { justify-content:flex-start; }
 }
 @media (max-width:560px) {
   .edu-grid,.edu-grid-tools,.edu-grid-two { grid-template-columns:1fr; gap:12px; }
@@ -260,9 +260,9 @@ html[data-theme="dark"] .edu-hero-art::before { display:none; }
 
 
 /* Finishing details from the reference: clean rail and decorative wave pattern. */
-.app-shell:has(.edu-home) .home-sidebar-brand + .nav-group-label { display:none; }
-.app-shell:has(.edu-home) .sidebar { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22190%22%20viewBox%3D%220%200%20240%20190%22%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%22.9%22%3E%3Cpath%20stroke%3D%22%232bcddd%22%20opacity%3D%220.2%22%20d%3D%22M-20%20152%20C48%2078%2074%2050%20126%2086%20S203%2084%20260%20-12%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.23500000000000001%22%20d%3D%22M-20%20158%20C48%2086%2074%2057%20126%2089%20S203%2081%20260%20-5%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.27%22%20d%3D%22M-20%20164%20C48%2094%2074%2064%20126%2092%20S203%2078%20260%202%22%2F%3E%3Cpath%20stroke%3D%22%232bcddd%22%20opacity%3D%220.30500000000000005%22%20d%3D%22M-20%20170%20C48%20102%2074%2071%20126%2095%20S203%2075%20260%209%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.34%22%20d%3D%22M-20%20176%20C48%20110%2074%2078%20126%2098%20S203%2072%20260%2016%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.375%22%20d%3D%22M-20%20182%20C48%20118%2074%2085%20126%20101%20S203%2069%20260%2023%22%2F%3E%3Cpath%20stroke%3D%22%232bcddd%22%20opacity%3D%220.41000000000000003%22%20d%3D%22M-20%20188%20C48%20126%2074%2092%20126%20104%20S203%2066%20260%2030%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.44500000000000006%22%20d%3D%22M-20%20194%20C48%20134%2074%2099%20126%20107%20S203%2063%20260%2037%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.48000000000000004%22%20d%3D%22M-20%20200%20C48%20142%2074%20106%20126%20110%20S203%2060%20260%2044%22%2F%3E%3Cpath%20stroke%3D%22%232bcddd%22%20opacity%3D%220.5150000000000001%22%20d%3D%22M-20%20206%20C48%20150%2074%20113%20126%20113%20S203%2057%20260%2051%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.55%22%20d%3D%22M-20%20212%20C48%20158%2074%20120%20126%20116%20S203%2054%20260%2058%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),radial-gradient(ellipse at 0% 100%,#344a97,transparent 43%),linear-gradient(150deg,#252b62,#151d50 66%,#20265c); background-position:bottom center,center,center; background-size:100% auto,cover,cover; background-repeat:no-repeat; }
-.app-shell:has(.edu-home) .home-sidebar-body > .nav-group-label:not(:first-of-type):not(.home-sidebar-brand + .nav-group-label) { border-top:1px solid #ffffff38; margin-top:15px; }
+.app-shell .home-sidebar-brand + .nav-group-label { display:none; }
+.app-shell .sidebar { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22190%22%20viewBox%3D%220%200%20240%20190%22%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%22.9%22%3E%3Cpath%20stroke%3D%22%232bcddd%22%20opacity%3D%220.2%22%20d%3D%22M-20%20152%20C48%2078%2074%2050%20126%2086%20S203%2084%20260%20-12%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.23500000000000001%22%20d%3D%22M-20%20158%20C48%2086%2074%2057%20126%2089%20S203%2081%20260%20-5%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.27%22%20d%3D%22M-20%20164%20C48%2094%2074%2064%20126%2092%20S203%2078%20260%202%22%2F%3E%3Cpath%20stroke%3D%22%232bcddd%22%20opacity%3D%220.30500000000000005%22%20d%3D%22M-20%20170%20C48%20102%2074%2071%20126%2095%20S203%2075%20260%209%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.34%22%20d%3D%22M-20%20176%20C48%20110%2074%2078%20126%2098%20S203%2072%20260%2016%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.375%22%20d%3D%22M-20%20182%20C48%20118%2074%2085%20126%20101%20S203%2069%20260%2023%22%2F%3E%3Cpath%20stroke%3D%22%232bcddd%22%20opacity%3D%220.41000000000000003%22%20d%3D%22M-20%20188%20C48%20126%2074%2092%20126%20104%20S203%2066%20260%2030%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.44500000000000006%22%20d%3D%22M-20%20194%20C48%20134%2074%2099%20126%20107%20S203%2063%20260%2037%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.48000000000000004%22%20d%3D%22M-20%20200%20C48%20142%2074%20106%20126%20110%20S203%2060%20260%2044%22%2F%3E%3Cpath%20stroke%3D%22%232bcddd%22%20opacity%3D%220.5150000000000001%22%20d%3D%22M-20%20206%20C48%20150%2074%20113%20126%20113%20S203%2057%20260%2051%22%2F%3E%3Cpath%20stroke%3D%22%232c92c4%22%20opacity%3D%220.55%22%20d%3D%22M-20%20212%20C48%20158%2074%20120%20126%20116%20S203%2054%20260%2058%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),radial-gradient(ellipse at 0% 100%,#344a97,transparent 43%),linear-gradient(150deg,#252b62,#151d50 66%,#20265c); background-position:bottom center,center,center; background-size:100% auto,cover,cover; background-repeat:no-repeat; }
+.app-shell .home-sidebar-body > .nav-group-label:not(:first-of-type):not(.home-sidebar-brand + .nav-group-label) { border-top:1px solid #ffffff38; margin-top:15px; }
 .edu-grid:not(.edu-grid-two) > .edu-card { position:relative; }
 .edu-grid:not(.edu-grid-two) > .edu-card .edu-button svg { position:absolute; right:17px; width:15px;height:15px; color:var(--edu-text); }
 .edu-grid:not(.edu-grid-two) > .edu-card .edu-button { padding-right:20px; margin-right:25px; }
