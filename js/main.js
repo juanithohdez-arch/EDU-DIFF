@@ -123,7 +123,7 @@ function drawShell(currentRoute) {
       <button type="button" class="icon-btn" id="btn-menu" title="Expandir o contraer menú">☰</button>
       <button type="button" class="icon-btn" id="btn-back" title="Volver" ${ctx.trail.length < 2 ? "disabled" : ""}>←</button>
       <div class="brand" style="cursor:pointer" data-go="/">
-        <span class="brand-badge">ƒ</span><span>EDU-DIFF</span><span class="home-brand-context">Ingeniería Biomédica · Universidad Estatal de Sonora</span>
+        <span class="brand-badge">ƒ</span><span>EDU-DIFF</span><span class="home-brand-context">Ingeniería Biomédica</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -143,7 +143,7 @@ function drawShell(currentRoute) {
   sidebar.innerHTML = `
     <div class="home-sidebar-body">
       <div class="home-sidebar-brand" data-go="/">
-        <img src="assets/logo-biomedica.svg" alt="Ingeniería Biomédica UES">
+        <img src="assets/logo-biomedica.svg" alt="Emblema de Ingeniería Biomédica">
         <strong>EDU-DIFF</strong><span class="home-brand-line"></span>
       </div>
       ${NAVIGATION.map(([group, items]) => `
